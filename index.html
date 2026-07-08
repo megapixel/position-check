@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Position Check 📸</title>
+<style>
+  :root {
+    --bg: #0d0b1a;
+    --card: #1a1730;
+    --accent: #ff4d8d;
+    --accent2: #8d4dff;
+    --text: #f4f2ff;
+    --muted: #9c96b8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(1200px 800px at 50% -10%, #2a1c4d 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  h1 {
+    font-size: 1.5rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 4px;
+  }
+  .tagline { color: var(--muted); font-size: 0.85rem; margin-bottom: 18px; }
+
+  .frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #000;
+    margin-bottom: 18px;
+  }
+  video, canvas#snap {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* mirror like a selfie */
+    display: block;
+  }
+  .frame .placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 20px;
+  }
+  .placeholder .emoji { font-size: 3rem; }
+
+  /* scanning animation */
+  .scanline {
+    position: absolute;
+    left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    box-shadow: 0 0 18px 4px rgba(255,77,141,0.6);
+    animation: scan 1.4s ease-in-out infinite;
+    display: none;
+  }
+  @keyframes scan {
+    0%   { top: 4%; }
+    50%  { top: 94%; }
+    100% { top: 4%; }
+  }
+  .scanning .scanline { display: block; }
+  .scan-label {
+    position: absolute;
+    bottom: 10px;
+    left: 0; right: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(255,77,141,0.8);
+    display: none;
+  }
+  .scanning .scan-label { display: block; }
+
+  button {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: white;
+    transition: transform 0.1s ease, opacity 0.2s ease;
+  }
+  button:active { transform: scale(0.97); }
+  button.secondary {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* result */
+  .result {
+    padding: 10px 0 6px;
+  }
+  .result .score {
+    font-size: 3.4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: pop 0.5s cubic-bezier(0.2, 2, 0.4, 1);
+  }
+  .result .label {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 4px 0 8px;
+    animation: pop 0.6s cubic-bezier(0.2, 2, 0.4, 1);
+  }
+  .result .blurb { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+  @keyframes pop {
+    0% { transform: scale(0.3); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* meter */
+  .meter {
+    position: relative;
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #4d9dff, #8d4dff, #ff4d8d);
+    margin: 6px 8px 26px;
+  }
+  .meter .pin {
+    position: absolute;
+    top: -7px;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--bg);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    transform: translateX(-50%);
+    transition: left 0.8s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  .meter .ends {
+    position: absolute;
+    top: 16px; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .disclaimer {
+    margin-top: 16px;
+    font-size: 0.7rem;
+    color: var(--muted);
+    opacity: 0.8;
+    line-height: 1.5;
+  }
+  .error { color: #ff6b6b; font-size: 0.85rem; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Position Check 📸</h1>
+  <p class="tagline">Our highly scientific* selfie scanner reveals your true position</p>
+
+  <div class="frame" id="frame">
+    <div class="placeholder" id="placeholder">
+      <div class="emoji">🤳</div>
+      <div>Tap “Start Camera” and strike a pose</div>
+    </div>
+    <video id="video" class="hidden" autoplay playsinline muted></video>
+    <canvas id="snap" class="hidden"></canvas>
+    <div class="scanline"></div>
+    <div class="scan-label" id="scanLabel">Analyzing vibes…</div>
+  </div>
+
+  <div class="error hidden" id="error"></div>
+
+  <div class="result hidden" id="result">
+    <div class="score" id="score"></div>
+    <div class="label" id="label"></div>
+    <div class="blurb" id="blurb"></div>
+    <div class="meter">
+      <div class="pin" id="pin" style="left: 50%"></div>
+      <div class="ends"><span>Bottom</span><span>Vers</span><span>Top</span></div>
+    </div>
+  </div>
+
+  <button id="startBtn">Start Camera</button>
+  <button id="snapBtn" class="hidden">Take Selfie ✨</button>
+  <button id="againBtn" class="hidden">Scan Again 🔄</button>
+  <button id="uploadBtn" class="secondary">Upload a Photo Instead</button>
+  <input type="file" id="fileInput" accept="image/*" class="hidden">
+
+  <p class="disclaimer">
+    *Not scientific at all. Results are 100% random and for entertainment only —
+    no photo analysis happens and your selfie never leaves your device. 🏳️‍🌈
+  </p>
+</div>
+
+<script>
+(() => {
+  const RESULTS = [
+    { score: '0',   label: 'A Bottom!',      blurb: 'The throne is yours. Reign comfortably. 👑' },
+    { score: '0.3', label: 'A Vers-Bottom!', blurb: 'Flexible, but you know where home is. 🛋️' },
+    { score: '0.5', label: 'A Vers!',        blurb: 'Perfectly balanced, as all things should be. ⚖️' },
+    { score: '1',   label: 'A Top!',         blurb: 'Confidence detected at dangerous levels. 🔝' },
+    { score: '1.5', label: 'A Vers-Top!',    blurb: 'Off the charts — you lead, but you listen. 📈' },
+  ];
+  // where each score sits on the 0–1.5 meter (as a percentage)
+  const METER_POS = { '0': 4, '0.3': 20, '0.5': 33, '1': 67, '1.5': 96 };
+
+  const SCAN_MESSAGES = [
+    'Analyzing vibes…',
+    'Measuring eyebrow arch…',
+    'Consulting the council…',
+    'Checking playlist energy…',
+    'Calibrating aura…',
+  ];
+
+  const video = document.getElementById('video');
+  const canvas = document.getElementById('snap');
+  const frame = document.getElementById('frame');
+  const placeholder = document.getElementById('placeholder');
+  const scanLabel = document.getElementById('scanLabel');
+  const startBtn = document.getElementById('startBtn');
+  const snapBtn = document.getElementById('snapBtn');
+  const againBtn = document.getElementById('againBtn');
+  const uploadBtn = document.getElementById('uploadBtn');
+  const fileInput = document.getElementById('fileInput');
+  const resultEl = document.getElementById('result');
+  const scoreEl = document.getElementById('score');
+  const labelEl = document.getElementById('label');
+  const blurbEl = document.getElementById('blurb');
+  const pinEl = document.getElementById('pin');
+  const errorEl = document.getElementById('error');
+
+  let stream = null;
+
+  function showError(msg) {
+    errorEl.textContent = msg;
+    errorEl.classList.remove('hidden');
+  }
+
+  function stopCamera() {
+    if (stream) {
+      stream.getTracks().forEach(t => t.stop());
+      stream = null;
+    }
+  }
+
+  async function startCamera() {
+    errorEl.classList.add('hidden');
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } },
+        audio: false,
+      });
+      video.srcObject = stream;
+      placeholder.classList.add('hidden');
+      canvas.classList.add('hidden');
+      video.classList.remove('hidden');
+      resultEl.classList.add('hidden');
+      startBtn.classList.add('hidden');
+      againBtn.classList.add('hidden');
+      snapBtn.classList.remove('hidden');
+      uploadBtn.classList.remove('hidden');
+    } catch (err) {
+      showError('Camera unavailable — you can upload a photo instead.');
+    }
+  }
+
+  function drawToCanvas(source, w, h) {
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getContext('2d').drawImage(source, 0, 0, w, h);
+    video.classList.add('hidden');
+    placeholder.classList.add('hidden');
+    canvas.classList.remove('hidden');
+  }
+
+  function runScan() {
+    snapBtn.classList.add('hidden');
+    uploadBtn.classList.add('hidden');
+    resultEl.classList.add('hidden');
+    frame.classList.add('scanning');
+
+    let i = 0;
+    scanLabel.textContent = SCAN_MESSAGES[0];
+    const ticker = setInterval(() => {
+      i = (i + 1) % SCAN_MESSAGES.length;
+      scanLabel.textContent = SCAN_MESSAGES[i];
+    }, 700);
+
+    setTimeout(() => {
+      clearInterval(ticker);
+      frame.classList.remove('scanning');
+      showResult();
+    }, 3000);
+  }
+
+  function showResult() {
+    const r = RESULTS[Math.floor(Math.random() * RESULTS.length)];
+    scoreEl.textContent = `You are ${r.score}`;
+    labelEl.textContent = r.label;
+    blurbEl.textContent = r.blurb;
+    resultEl.classList.remove('hidden');
+    // set pin after reveal so the transition animates
+    pinEl.style.left = '0%';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        pinEl.style.left = METER_POS[r.score] + '%';
+      });
+    });
+    againBtn.classList.remove('hidden');
+  }
+
+  startBtn.addEventListener('click', startCamera);
+
+  snapBtn.addEventListener('click', () => {
+    drawToCanvas(video, video.videoWidth || 720, video.videoHeight || 960);
+    stopCamera();
+    runScan();
+  });
+
+  againBtn.addEventListener('click', () => {
+    canvas.classList.add('hidden');
+    startCamera();
+  });
+
+  uploadBtn.addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    errorEl.classList.add('hidden');
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(img.src);
+      stopCamera();
+      startBtn.classList.add('hidden');
+      drawToCanvas(img, img.naturalWidth, img.naturalHeight);
+      runScan();
+    };
+    img.onerror = () => showError('Could not read that image — try another one.');
+    img.src = URL.createObjectURL(file);
+    fileInput.value = '';
+  });
+
+  window.addEventListener('pagehide', stopCamera);
+})();
+</script>
+</body>
+</html>

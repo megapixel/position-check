@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Inventory Management System — Wireframes</title>
+<style>
+  :root {
+    --bg: #0d0b1a;
+    --card: #1a1730;
+    --card2: #221e3d;
+    --accent: #ff4d8d;
+    --accent2: #8d4dff;
+    --text: #f4f2ff;
+    --muted: #9c96b8;
+    --line: rgba(255,255,255,0.08);
+    --line2: rgba(255,255,255,0.14);
+    --ok: #4dd08d;
+    --warn: #ffb84d;
+    --bad: #ff5d5d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(1200px 800px at 50% -10%, #2a1c4d 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 32px 16px 64px;
+  }
+  a { color: inherit; }
+
+  .page {
+    width: 100%;
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+
+  /* ---------- page header ---------- */
+  header.hero { text-align: center; margin-bottom: 28px; }
+  header.hero h1 {
+    font-size: 2rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+  }
+  header.hero .tagline { color: var(--muted); font-size: 0.95rem; }
+
+  /* ---------- jump nav ---------- */
+  nav.jump {
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(26,23,48,0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 12px;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 100%;
+  }
+  nav.jump a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: color 0.15s ease, background 0.15s ease;
+    white-space: nowrap;
+  }
+  nav.jump a:hover {
+    color: var(--text);
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* ---------- wireframe sections ---------- */
+  section.screen { margin-bottom: 56px; scroll-margin-top: 90px; }
+  section.screen > h2 {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    width: fit-content;
+  }
+  section.screen > .desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+
+  /* mock browser frame */
+  .frame {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+  .frame .chrome {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--card2);
+  }
+  .chrome .dots { display: flex; gap: 6px; }
+  .chrome .dots span {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+  }
+  .chrome .dots span:nth-child(1) { background: #ff5d5d; }
+  .chrome .dots span:nth-child(2) { background: #ffb84d; }
+  .chrome .dots span:nth-child(3) { background: #4dd08d; }
+  .chrome .url {
+    flex: 1;
+    max-width: 380px;
+    margin: 0 auto;
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 14px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .frame .body { display: flex; min-height: 380px; }
+
+  /* mock sidebar shared by screens */
+  .side {
+    width: 168px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--line);
+    padding: 16px 10px;
+    background: rgba(0,0,0,0.15);
+  }
+  .side .logo {
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 10px 14px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .side .item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 8px 10px;
+    border-radius: 10px;
+    margin-bottom: 2px;
+  }
+  .side .item::before {
+    content: "";
+    width: 14px; height: 14px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.12);
+    flex-shrink: 0;
+  }
+  .side .item.active {
+    color: var(--text);
+    background: linear-gradient(90deg, rgba(255,77,141,0.2), rgba(141,77,255,0.2));
+    border: 1px solid rgba(255,77,141,0.3);
+  }
+
+  .main { flex: 1; padding: 18px; min-width: 0; }
+  .main .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .main .topbar h3 { font-size: 1rem; }
+  .avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    flex-shrink: 0;
+  }
+
+  /* ---------- shared wireframe vocabulary ---------- */
+  .card {
+    background: var(--card2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .label { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .value { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
+  .value small { font-size: 0.7rem; font-weight: 400; color: var(--muted); }
+
+  .btn {
+    display: inline-block;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    white-space: nowrap;
+  }
+  .btn.ghost {
+    background: transparent;
+    border: 1px solid var(--line2);
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .input {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.ok   { color: var(--ok);   background: rgba(77,208,141,0.12); border: 1px solid rgba(77,208,141,0.3); }
+  .badge.warn { color: var(--warn); background: rgba(255,184,77,0.12); border: 1px solid rgba(255,184,77,0.3); }
+  .badge.bad  { color: var(--bad);  background: rgba(255,93,93,0.12);  border: 1px solid rgba(255,93,93,0.3); }
+  .badge.in   { color: var(--ok);   background: rgba(77,208,141,0.12); border: 1px solid rgba(77,208,141,0.3); }
+  .badge.out  { color: var(--accent); background: rgba(255,77,141,0.12); border: 1px solid rgba(255,77,141,0.3); }
+
+  table.wire {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  table.wire th {
+    text-align: left;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line2);
+  }
+  table.wire td {
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  table.wire td.mut { color: var(--muted); }
+
+  .meter {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+  .meter > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .chip {
+    display: inline-block;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border: 1px solid var(--line2);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+  .chip.on {
+    color: var(--text);
+    border-color: rgba(255,77,141,0.5);
+    background: rgba(255,77,141,0.12);
+  }
+
+  .imgbox {
+    background: rgba(0,0,0,0.3);
+    border: 1px dashed var(--line2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 1.6rem;
+  }
+
+  /* ---------- dashboard specifics ---------- */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .cols-2 { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
+
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 130px;
+    padding-top: 10px;
+  }
+  .bars .bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .bars .bar i {
+    width: 100%;
+    max-width: 34px;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, var(--accent2), rgba(141,77,255,0.25));
+  }
+  .bars .bar.hot i { background: linear-gradient(180deg, var(--accent), rgba(255,77,141,0.25)); }
+  .bars .bar span { font-size: 0.65rem; color: var(--muted); }
+
+  .alert-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+  .alert-row:last-child { border-bottom: none; }
+  .alert-row .mut { color: var(--muted); font-size: 0.72rem; }
+
+  /* ---------- product list specifics ---------- */
+  .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .toolbar .input { flex: 1; min-width: 160px; }
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .pager .pages { display: flex; gap: 6px; }
+  .pager .pages span {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line2);
+    border-radius: 8px;
+  }
+  .pager .pages span.on {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border: none;
+    color: white;
+    font-weight: 700;
+  }
+
+  /* ---------- product detail specifics ---------- */
+  .detail-grid { display: grid; grid-template-columns: 220px 1fr; gap: 14px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field .label { margin-bottom: 4px; }
+  .field .input { width: 100%; color: var(--text); }
+  .wh-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+  .wh-row:last-child { border-bottom: none; }
+  .wh-row .mut { color: var(--muted); }
+
+  /* ---------- stock in/out specifics ---------- */
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--line2);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .seg span { padding: 8px 22px; font-size: 0.8rem; color: var(--muted); }
+  .seg span.on {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: white;
+    font-weight: 700;
+  }
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line2);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .stepper span {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .stepper span.n { color: var(--text); font-weight: 700; border-left: 1px solid var(--line); border-right: 1px solid var(--line); min-width: 56px; text-align: center; }
+  .txn-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+  .txn-row:last-child { border-bottom: none; }
+  .txn-row .mut { color: var(--muted); font-size: 0.72rem; }
+
+  /* ---------- reports specifics ---------- */
+  .report-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .spark {
+    height: 120px;
+    border-radius: 10px;
+    background:
+      linear-gradient(180deg, rgba(141,77,255,0.25), transparent 70%);
+    position: relative;
+    overflow: hidden;
+  }
+  .spark svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .exportbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 24px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 760px) {
+    .side { display: none; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .cols-2 { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .imgbox.product { height: 160px; }
+    .report-cards { grid-template-columns: 1fr; }
+    .fields { grid-template-columns: 1fr; }
+    table.wire .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <h1>Inventory Management System</h1>
+    <p class="tagline">Wireframe showcase — core screens for the stock control web app</p>
+  </header>
+
+  <nav class="jump">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#products">Product List</a>
+    <a href="#detail">Product Detail</a>
+    <a href="#stock">Stock In / Out</a>
+    <a href="#reports">Reports</a>
+  </nav>
+
+  <!-- ============ 1. DASHBOARD ============ -->
+  <section class="screen" id="dashboard">
+    <h2>1 · Dashboard</h2>
+    <p class="desc">At-a-glance overview: key stock metrics, weekly movement, and items that need attention.</p>
+    <div class="frame">
+      <div class="chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">inventory.app / dashboard</div>
+      </div>
+      <div class="body">
+        <aside class="side">
+          <div class="logo">▦ StockPilot</div>
+          <div class="item active">Dashboard</div>
+          <div class="item">Products</div>
+          <div class="item">Stock In / Out</div>
+          <div class="item">Reports</div>
+          <div class="item">Settings</div>
+        </aside>
+        <div class="main">
+          <div class="topbar">
+            <h3>Dashboard</h3>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="input">🔍 Search…</span>
+              <span class="avatar"></span>
+            </div>
+          </div>
+
+          <div class="kpis">
+            <div class="card"><div class="label">Total SKUs</div><div class="value">1,248</div></div>
+            <div class="card"><div class="label">Stock Value</div><div class="value">$86.4k</div></div>
+            <div class="card"><div class="label">Low Stock</div><div class="value">17 <small>items</small></div></div>
+            <div class="card"><div class="label">Pending POs</div><div class="value">5</div></div>
+          </div>
+
+          <div class="cols-2">
+            <div class="card">
+              <div class="label">Stock movement · last 7 days</div>
+              <div class="bars">
+                <div class="bar"><i style="height:45%"></i><span>Mon</span></div>
+                <div class="bar"><i style="height:70%"></i><span>Tue</span></div>
+                <div class="bar hot"><i style="height:95%"></i><span>Wed</span></div>
+                <div class="bar"><i style="height:55%"></i><span>Thu</span></div>
+                <div class="bar"><i style="height:80%"></i><span>Fri</span></div>
+                <div class="bar"><i style="height:30%"></i><span>Sat</span></div>
+                <div class="bar"><i style="height:20%"></i><span>Sun</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="label" style="margin-bottom:6px;">Low stock alerts</div>
+              <div class="alert-row">
+                <div>USB-C Cable 1m<div class="mut">SKU-0421 · Cables</div></div>
+                <span class="badge bad">3 left</span>
+              </div>
+              <div class="alert-row">
+                <div>Thermal Label Roll<div class="mut">SKU-0977 · Supplies</div></div>
+                <span class="badge bad">5 left</span>
+              </div>
+              <div class="alert-row">
+                <div>Wireless Mouse M2<div class="mut">SKU-0102 · Peripherals</div></div>
+                <span class="badge warn">12 left</span>
+              </div>
+              <div class="alert-row">
+                <div>AA Batteries (4pk)<div class="mut">SKU-0230 · Supplies</div></div>
+                <span class="badge warn">14 left</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. PRODUCT LIST ============ -->
+  <section class="screen" id="products">
+    <h2>2 · Product List</h2>
+    <p class="desc">Searchable, filterable catalogue of every SKU with live quantity and stock status.</p>
+    <div class="frame">
+      <div class="chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">inventory.app / products</div>
+      </div>
+      <div class="body">
+        <aside class="side">
+          <div class="logo">▦ StockPilot</div>
+          <div class="item">Dashboard</div>
+          <div class="item active">Products</div>
+          <div class="item">Stock In / Out</div>
+          <div class="item">Reports</div>
+          <div class="item">Settings</div>
+        </aside>
+        <div class="main">
+          <div class="topbar">
+            <h3>Products</h3>
+            <span class="btn">+ Add Product</span>
+          </div>
+
+          <div class="toolbar">
+            <span class="input">🔍 Search by name or SKU…</span>
+            <span class="chip on">All</span>
+            <span class="chip">Peripherals</span>
+            <span class="chip">Cables</span>
+            <span class="chip">Supplies</span>
+            <span class="chip">Low stock</span>
+          </div>
+
+          <div class="card" style="padding:4px 14px; overflow-x:auto;">
+            <table class="wire">
+              <thead>
+                <tr><th>SKU</th><th>Product</th><th class="hide-sm">Category</th><th>Qty</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mut">SKU-0102</td><td>Wireless Mouse M2</td><td class="mut hide-sm">Peripherals</td><td>12</td><td><span class="badge warn">Low</span></td></tr>
+                <tr><td class="mut">SKU-0421</td><td>USB-C Cable 1m</td><td class="mut hide-sm">Cables</td><td>3</td><td><span class="badge bad">Critical</span></td></tr>
+                <tr><td class="mut">SKU-0533</td><td>Mechanical Keyboard K7</td><td class="mut hide-sm">Peripherals</td><td>86</td><td><span class="badge ok">In stock</span></td></tr>
+                <tr><td class="mut">SKU-0610</td><td>HDMI Cable 2m</td><td class="mut hide-sm">Cables</td><td>140</td><td><span class="badge ok">In stock</span></td></tr>
+                <tr><td class="mut">SKU-0977</td><td>Thermal Label Roll</td><td class="mut hide-sm">Supplies</td><td>5</td><td><span class="badge bad">Critical</span></td></tr>
+                <tr><td class="mut">SKU-1044</td><td>Laptop Stand Pro</td><td class="mut hide-sm">Peripherals</td><td>52</td><td><span class="badge ok">In stock</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pager">
+            <span>Showing 1–6 of 1,248</span>
+            <div class="pages"><span>‹</span><span class="on">1</span><span>2</span><span>3</span><span>…</span><span>›</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PRODUCT DETAIL ============ -->
+  <section class="screen" id="detail">
+    <h2>3 · Product Detail</h2>
+    <p class="desc">Full record for a single SKU: attributes, stock level per warehouse, and recent movements.</p>
+    <div class="frame">
+      <div class="chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">inventory.app / products / SKU-0102</div>
+      </div>
+      <div class="body">
+        <aside class="side">
+          <div class="logo">▦ StockPilot</div>
+          <div class="item">Dashboard</div>
+          <div class="item active">Products</div>
+          <div class="item">Stock In / Out</div>
+          <div class="item">Reports</div>
+          <div class="item">Settings</div>
+        </aside>
+        <div class="main">
+          <div class="topbar">
+            <h3>Wireless Mouse M2 <span class="badge warn" style="margin-left:6px;">Low stock</span></h3>
+            <div style="display:flex; gap:8px;">
+              <span class="btn ghost">Edit</span>
+              <span class="btn">Adjust Stock</span>
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="imgbox product" style="min-height:220px;">🖼️</div>
+            <div style="display:flex; flex-direction:column; gap:12px; min-width:0;">
+              <div class="card">
+                <div class="fields">
+                  <div class="field"><div class="label">SKU</div><div class="input">SKU-0102</div></div>
+                  <div class="field"><div class="label">Category</div><div class="input">Peripherals</div></div>
+                  <div class="field"><div class="label">Unit Cost</div><div class="input">$14.20</div></div>
+                  <div class="field"><div class="label">Reorder Point</div><div class="input">20 units</div></div>
+                </div>
+              </div>
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+                  <span class="label">Stock level</span>
+                  <span style="font-size:0.8rem;"><b>12</b> <span style="color:var(--muted)">/ 80 capacity</span></span>
+                </div>
+                <div class="meter"><i style="width:15%"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cols-2" style="margin-top:12px;">
+            <div class="card">
+              <div class="label" style="margin-bottom:6px;">By warehouse</div>
+              <div class="wh-row"><span>Main — SG</span><div class="meter"><i style="width:60%"></i></div><span class="mut">7 units</span></div>
+              <div class="wh-row"><span>East — JB</span><div class="meter"><i style="width:35%"></i></div><span class="mut">4 units</span></div>
+              <div class="wh-row"><span>Returns</span><div class="meter"><i style="width:10%"></i></div><span class="mut">1 unit</span></div>
+            </div>
+            <div class="card" style="padding:4px 14px; overflow-x:auto;">
+              <table class="wire">
+                <thead><tr><th>Date</th><th>Type</th><th>Qty</th></tr></thead>
+                <tbody>
+                  <tr><td class="mut">Jul 06</td><td><span class="badge out">OUT</span></td><td>−8</td></tr>
+                  <tr><td class="mut">Jul 03</td><td><span class="badge out">OUT</span></td><td>−5</td></tr>
+                  <tr><td class="mut">Jun 28</td><td><span class="badge in">IN</span></td><td>+25</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. STOCK IN / OUT ============ -->
+  <section class="screen" id="stock">
+    <h2>4 · Stock In / Out</h2>
+    <p class="desc">Record receiving and issuing of stock with a simple form, plus the latest transactions.</p>
+    <div class="frame">
+      <div class="chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">inventory.app / stock</div>
+      </div>
+      <div class="body">
+        <aside class="side">
+          <div class="logo">▦ StockPilot</div>
+          <div class="item">Dashboard</div>
+          <div class="item">Products</div>
+          <div class="item active">Stock In / Out</div>
+          <div class="item">Reports</div>
+          <div class="item">Settings</div>
+        </aside>
+        <div class="main">
+          <div class="topbar"><h3>Stock Movement</h3><span class="avatar"></span></div>
+
+          <div class="seg"><span class="on">⬇ Receive (In)</span><span>⬆ Issue (Out)</span></div>
+
+          <div class="cols-2">
+            <div class="card">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="field"><div class="label">Product</div><div class="input">🔍 Wireless Mouse M2 — SKU-0102</div></div>
+                <div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
+                  <div class="field"><div class="label" style="margin-bottom:4px;">Quantity</div>
+                    <div class="stepper"><span>−</span><span class="n">25</span><span>+</span></div>
+                  </div>
+                  <div class="field" style="flex:1; min-width:140px;"><div class="label">Reference No.</div><div class="input">PO-2026-0341</div></div>
+                </div>
+                <div class="field"><div class="label">Warehouse</div><div class="input">Main — SG ▾</div></div>
+                <div class="field"><div class="label">Notes</div><div class="input" style="min-height:52px;">Optional note…</div></div>
+                <span class="btn" style="text-align:center;">Confirm Receipt</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="label" style="margin-bottom:6px;">Recent transactions</div>
+              <div class="txn-row">
+                <div>Wireless Mouse M2<div class="mut">PO-2026-0341 · Main — SG</div></div>
+                <div style="display:flex; align-items:center; gap:8px;"><span class="badge in">IN</span><b>+25</b></div>
+              </div>
+              <div class="txn-row">
+                <div>USB-C Cable 1m<div class="mut">SO-2026-0912 · Main — SG</div></div>
+                <div style="display:flex; align-items:center; gap:8px;"><span class="badge out">OUT</span><b>−40</b></div>
+              </div>
+              <div class="txn-row">
+                <div>Thermal Label Roll<div class="mut">SO-2026-0907 · East — JB</div></div>
+                <div style="display:flex; align-items:center; gap:8px;"><span class="badge out">OUT</span><b>−12</b></div>
+              </div>
+              <div class="txn-row">
+                <div>Mechanical Keyboard K7<div class="mut">PO-2026-0338 · Main — SG</div></div>
+                <div style="display:flex; align-items:center; gap:8px;"><span class="badge in">IN</span><b>+60</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. REPORTS ============ -->
+  <section class="screen" id="reports">
+    <h2>5 · Reports</h2>
+    <p class="desc">Trends and exports: pick a date range and report type, review the chart, export the data.</p>
+    <div class="frame">
+      <div class="chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">inventory.app / reports</div>
+      </div>
+      <div class="body">
+        <aside class="side">
+          <div class="logo">▦ StockPilot</div>
+          <div class="item">Dashboard</div>
+          <div class="item">Products</div>
+          <div class="item">Stock In / Out</div>
+          <div class="item active">Reports</div>
+          <div class="item">Settings</div>
+        </aside>
+        <div class="main">
+          <div class="topbar">
+            <h3>Reports</h3>
+            <span class="input">📅 Jun 08 – Jul 08, 2026 ▾</span>
+          </div>
+
+          <div class="report-cards">
+            <div class="card" style="border-color: rgba(255,77,141,0.4);">
+              <div class="label">Report type</div>
+              <div style="font-weight:700; font-size:0.9rem; margin-top:4px;">Stock Valuation</div>
+            </div>
+            <div class="card">
+              <div class="label">Report type</div>
+              <div style="font-weight:700; font-size:0.9rem; margin-top:4px; color:var(--muted);">Movement History</div>
+            </div>
+            <div class="card">
+              <div class="label">Report type</div>
+              <div style="font-weight:700; font-size:0.9rem; margin-top:4px; color:var(--muted);">Dead Stock</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+              <span class="label">Total stock value · 30 days</span>
+              <span style="font-size:0.8rem;"><b>$86.4k</b> <span class="badge ok" style="margin-left:6px;">▲ 4.2%</span></span>
+            </div>
+            <div class="spark">
+              <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#8d4dff"/>
+                  </linearGradient>
+                </defs>
+                <polyline points="0,32 12,28 24,30 36,22 48,24 60,16 72,18 84,10 100,12"
+                  fill="none" stroke="url(#lg)" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="exportbar">
+            <span style="font-size:0.75rem; color:var(--muted);">Generated Jul 08, 2026 · 1,248 SKUs included</span>
+            <div style="display:flex; gap:8px;">
+              <span class="btn ghost">Export CSV</span>
+              <span class="btn ghost">Export PDF</span>
+              <span class="btn">Print Report</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Wireframes v1 · 5 core screens ·
+    <a href="index.html">← Back to Position Check</a>
+  </footer>
+
+</div>
+</body>
+</html>
