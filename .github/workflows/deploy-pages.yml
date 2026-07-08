@@ -22,7 +22,7 @@ jobs:
       - name: Publish to gh-pages branch
         run: |
           mkdir -p /tmp/site
-          cp index.html /tmp/site/
+          cp *.html /tmp/site/
           touch /tmp/site/.nojekyll
           cd /tmp/site
           git init -b gh-pages
